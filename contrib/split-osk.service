@@ -1,0 +1,17 @@
+[Unit]
+Description=split-osk (Wayland layer-shell on gamescope)
+# Adjust After=/Wants= to your session (example assumes gamescope already up).
+After=graphical-session-pre.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+# Wait for nested gamescope Wayland socket.
+ExecStartPre=/usr/bin/bash -c 'for i in $(seq 1 50); do [[ -S "${XDG_RUNTIME_DIR}/gamescope-0" ]] && exit 0; sleep 0.2; done; exit 1'
+ExecStart=/usr/bin/split-osk daemon --wayland-display gamescope-0 --socket %t/split-osk.sock
+Restart=on-failure
+RestartSec=2
+Environment=XDG_RUNTIME_DIR=%t
+
+[Install]
+WantedBy=default.target

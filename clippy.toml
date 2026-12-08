@@ -1,0 +1,2 @@
+# Key/board raster helpers take many explicit args; keep the rest of clippy strict.
+too-many-arguments-threshold = 16
