@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 license = "Apache-2.0"
 description = "Split on-screen keyboard overlay for Wayland/gamescope (two ARGB pods)"
-rust-version = "1.85"
+rust-version = "1.86"
 repository = "https://github.com/JochemKuipers/split-osk"
 readme = "README.md"
 
